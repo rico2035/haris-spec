@@ -1,7 +1,7 @@
 {
-  "name": "@harp-standard/reference-server",
-  "version": "0.1.3",
-  "description": "Minimal runnable HARP-compliant reference server.",
+  "name": "@haris-standard/reference-server",
+  "version": "0.1.4",
+  "description": "Minimal runnable HARIS-compliant reference server.",
   "license": "MIT",
   "type": "module",
   "private": true,
@@ -12,7 +12,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@harp-standard/sdk": "file:../sdks/typescript",
+    "@haris-standard/sdk": "file:../sdks/typescript",
     "express": "^4.21.1",
     "jose": "^5.9.6"
   },
@@ -24,7 +24,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/rico2035/harp-spec.git",
+    "url": "https://github.com/rico2035/haris-spec.git",
     "directory": "reference"
   }
 }

@@ -1,10 +1,10 @@
 /**
- * Self-healing errors. A HARP service returns machine-actionable error bodies
+ * Self-healing errors. A HARIS service returns machine-actionable error bodies
  * so an agent can fix itself (obtain a scope, accept the BAA, raise proofing)
  * without a human. This module parses those bodies into a typed error.
  */
 
-export type HarpRemediationKind =
+export type HarisRemediationKind =
   | "obtain_scope"
   | "accept_baa"
   | "raise_proofing"
@@ -12,8 +12,8 @@ export type HarpRemediationKind =
   | "retry"
   | "unknown";
 
-export interface HarpRemediation {
-  kind: HarpRemediationKind;
+export interface HarisRemediation {
+  kind: HarisRemediationKind;
   /** Human-readable instruction. */
   message: string;
   /** Scope that must be obtained, when kind is obtain_scope. */
@@ -24,14 +24,14 @@ export interface HarpRemediation {
   details?: Record<string, unknown>;
 }
 
-export class HarpError extends Error {
+export class HarisError extends Error {
   readonly status: number;
   readonly code: string;
-  readonly remediation: HarpRemediation;
+  readonly remediation: HarisRemediation;
 
-  constructor(status: number, code: string, remediation: HarpRemediation) {
+  constructor(status: number, code: string, remediation: HarisRemediation) {
     super(remediation.message || code);
-    this.name = "HarpError";
+    this.name = "HarisError";
     this.status = status;
     this.code = code;
     this.remediation = remediation;
@@ -39,10 +39,10 @@ export class HarpError extends Error {
 }
 
 /**
- * Build a HarpError from an HTTP response. Reads the JSON body and the
+ * Build a HarisError from an HTTP response. Reads the JSON body and the
  * WWW-Authenticate header to infer the remediation.
  */
-export async function harpErrorFromResponse(res: Response): Promise<HarpError> {
+export async function harisErrorFromResponse(res: Response): Promise<HarisError> {
   let body: Record<string, unknown> = {};
   try {
     body = (await res.clone().json()) as Record<string, unknown>;
@@ -53,7 +53,7 @@ export async function harpErrorFromResponse(res: Response): Promise<HarpError> {
   const code = String(body.error ?? `http_${res.status}`);
   const wwwAuth = res.headers.get("WWW-Authenticate") ?? "";
   const remediation = inferRemediation(res.status, code, body, wwwAuth);
-  return new HarpError(res.status, code, remediation);
+  return new HarisError(res.status, code, remediation);
 }
 
 function inferRemediation(
@@ -61,7 +61,7 @@ function inferRemediation(
   code: string,
   body: Record<string, unknown>,
   wwwAuth: string,
-): HarpRemediation {
+): HarisRemediation {
   const message =
     typeof body.error_description === "string"
       ? body.error_description

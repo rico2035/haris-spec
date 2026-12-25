@@ -1,5 +1,5 @@
 /**
- * Loads the HARP JSON Schemas from ../schemas and builds a registry keyed by
+ * Loads the HARIS JSON Schemas from ../schemas and builds a registry keyed by
  * each schema's $id, so cross-document $refs (agent-auth references scope)
  * resolve offline. Zero dependencies.
  */

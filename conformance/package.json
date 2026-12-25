@@ -1,14 +1,14 @@
 {
-  "name": "@harp-standard/conformance",
-  "version": "0.1.3",
-  "description": "Public conformance test suite for the HARP open standard (Healthcare Agent Registration and Connection Profile). Zero runtime dependencies; uses Node 18+ built-in fetch.",
+  "name": "@haris-standard/conformance",
+  "version": "0.1.4",
+  "description": "Public conformance test suite for the HARIS open standard (Healthcare Agent Registration and Interface System). Zero runtime dependencies; uses Node 18+ built-in fetch.",
   "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=18"
   },
   "bin": {
-    "harp-conformance": "./runner.mjs"
+    "haris-conformance": "./runner.mjs"
   },
   "scripts": {
     "start": "node runner.mjs",
@@ -22,7 +22,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/rico2035/harp-spec.git",
+    "url": "https://github.com/rico2035/haris-spec.git",
     "directory": "conformance"
   }
 }

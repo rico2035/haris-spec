@@ -3,7 +3,7 @@
  * Replace these values to model your own service.
  */
 
-import type { AgentAuthMetadata, ServiceConfig } from "@harp-standard/sdk";
+import type { AgentAuthMetadata, ServiceConfig } from "@haris-standard/sdk";
 
 export function buildAgentAuth(base: string): AgentAuthMetadata {
   return {
@@ -16,9 +16,9 @@ export function buildAgentAuth(base: string): AgentAuthMetadata {
       assertion_types_supported: ["urn:ietf:params:oauth:token-type:id-jag"],
     },
     events_supported: [
-      "https://schemas.harp-standard.org/events/identity/assertion/revoked",
+      "https://schemas.haris-standard.org/events/identity/assertion/revoked",
     ],
-    harp: {
+    haris: {
       version: "0.1",
       baa: {
         required_for_phi: true,
@@ -50,7 +50,7 @@ export function buildAgentAuth(base: string): AgentAuthMetadata {
       payment_mandates_supported: ["ap2", "stripe-acp", "x402"],
       receipts: {
         supported: true,
-        format_uri: "https://schemas.harp-standard.org/receipt/0.1",
+        format_uri: "https://schemas.haris-standard.org/receipt/0.1",
         verify_uri: `${base}/agent/receipt/verify`,
       },
       free_tier: {
@@ -75,6 +75,6 @@ export function buildServiceConfig(base: string): ServiceConfig {
 /** Scopes that touch PHI, derived from config. */
 export function phiScopes(cfg: ServiceConfig): Set<string> {
   return new Set(
-    cfg.agentAuth.harp.scopes.filter((s) => s.phi).map((s) => s.name),
+    cfg.agentAuth.haris.scopes.filter((s) => s.phi).map((s) => s.name),
   );
 }

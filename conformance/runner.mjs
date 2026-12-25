@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * HARP conformance runner (v0.1).
+ * HARIS conformance runner (v0.1).
  *
- * Runs the public conformance checks against a target HARP service and prints a
+ * Runs the public conformance checks against a target HARIS service and prints a
  * PASS / FAIL / SKIP / MANUAL report. Exits non-zero if any CORE check fails.
  *
  * Usage:
@@ -108,7 +108,7 @@ async function postJson(path, body, headers = {}) {
 // suite calls the target's own host.
 function verifyPathFromConfig() {
   try {
-    const uri = ctx.harp && ctx.harp.receipts && ctx.harp.receipts.verify_uri;
+    const uri = ctx.haris && ctx.haris.receipts && ctx.haris.receipts.verify_uri;
     if (!uri) return null;
     return new URL(uri).pathname;
   } catch {
@@ -130,13 +130,13 @@ function jwtPayload(token) {
 // ---- shared state discovered as the suite runs ----
 const ctx = {
   agentAuth: null,
-  harp: null,
+  haris: null,
   phiScope: null,
   offeredScopes: [],
 };
 
 async function main() {
-  console.log(paint(C.bold, `\nHARP conformance suite v${SUITE_VERSION}`));
+  console.log(paint(C.bold, `\nHARIS conformance suite v${SUITE_VERSION}`));
   console.log(paint(C.dim, `Target: ${baseUrl}`));
   console.log(paint(C.dim, `Tier:   ${runReceipts ? "CORE + RECEIPTS" : "CORE"}`));
 
@@ -189,11 +189,11 @@ async function categoryDiscovery(schemas, registry) {
     const hasBaa = lower.includes("baa") || lower.includes("compliance");
     const hasReceipts = lower.includes("receipt");
     if (hasBaa && hasReceipts) {
-      record("discovery", "/auth.md served with HARP sections (BAA + Receipts)", PASS);
+      record("discovery", "/auth.md served with HARIS sections (BAA + Receipts)", PASS);
     } else {
       record(
         "discovery",
-        "/auth.md served with HARP sections (BAA + Receipts)",
+        "/auth.md served with HARIS sections (BAA + Receipts)",
         FAIL,
         `missing section(s): ${[!hasBaa && "BAA", !hasReceipts && "Receipts"].filter(Boolean).join(", ")}`,
       );
@@ -225,7 +225,7 @@ async function categoryDiscovery(schemas, registry) {
   const asMeta = await getJson("/.well-known/oauth-authorization-server");
   if (asMeta.json && asMeta.json.agent_auth) {
     agentAuthDoc = { agent_auth: asMeta.json.agent_auth };
-  } else if (asMeta.json && asMeta.json.skill && asMeta.json.harp) {
+  } else if (asMeta.json && asMeta.json.skill && asMeta.json.haris) {
     // Some services expose the block directly.
     agentAuthDoc = { agent_auth: asMeta.json };
   }
@@ -245,8 +245,8 @@ async function categoryDiscovery(schemas, registry) {
   if (v.valid) {
     record("discovery", "agent_auth block is schema-valid", PASS);
     ctx.agentAuth = agentAuthDoc.agent_auth;
-    ctx.harp = agentAuthDoc.agent_auth.harp;
-    ctx.offeredScopes = (ctx.harp.scopes || []).map((s) => s.name);
+    ctx.haris = agentAuthDoc.agent_auth.haris;
+    ctx.offeredScopes = (ctx.haris.scopes || []).map((s) => s.name);
   } else {
     record("discovery", "agent_auth block is schema-valid", FAIL, v.errors.slice(0, 3).join(" | "));
     return;
@@ -254,7 +254,7 @@ async function categoryDiscovery(schemas, registry) {
 
   // (d) Every scope carries purpose, phi flag, and min_necessary (schema enforces,
   // but report it as its own assertion for clarity).
-  const scopes = ctx.harp.scopes || [];
+  const scopes = ctx.haris.scopes || [];
   const missing = scopes.filter((s) => !("purpose" in s) || !("phi" in s) || !("min_necessary" in s));
   if (scopes.length > 0 && missing.length === 0) {
     record("discovery", "every scope has purpose, phi, min_necessary", PASS, `${scopes.length} scopes`);
@@ -393,7 +393,7 @@ async function categoryBaaGate(fixtures, schemas, registry) {
     accepted_by: fixtures.accepted_by,
     signature: "synthetic-sig",
   });
-  const expectedHash = ctx.harp && ctx.harp.baa ? ctx.harp.baa.version_hash : fixtures.baa_version_hash;
+  const expectedHash = ctx.haris && ctx.haris.baa ? ctx.haris.baa.version_hash : fixtures.baa_version_hash;
   if (!stale.res.ok) {
     record("baa", "stale baa_version_hash is rejected", PASS);
   } else if (expectedHash && fixtures.stale_baa_version_hash !== expectedHash && stale.json) {
@@ -617,8 +617,8 @@ async function categoryPhiSafety() {
 async function categoryReceipts(fixtures, schemas, registry) {
   console.log(paint(C.bold, "\n6. Receipts (receipts tier)"));
 
-  if (!ctx.harp || !ctx.harp.receipts || ctx.harp.receipts.supported !== true) {
-    record("receipts", "service claims receipts support", SKIP, "agent_auth.harp.receipts.supported is not true");
+  if (!ctx.haris || !ctx.haris.receipts || ctx.haris.receipts.supported !== true) {
+    record("receipts", "service claims receipts support", SKIP, "agent_auth.haris.receipts.supported is not true");
     return;
   }
   record("receipts", "service claims receipts support", PASS);
@@ -656,7 +656,7 @@ async function categoryReceipts(fixtures, schemas, registry) {
 
   // Verify a genuine receipt at verify_uri, without the verifier trusting the
   // issuer. The verifier should return the signed receipt content it validated.
-  const verifyPath = (ctx.harp.receipts && verifyPathFromConfig()) || "/agent/receipt/verify";
+  const verifyPath = (ctx.haris.receipts && verifyPathFromConfig()) || "/agent/receipt/verify";
   const good = await postJson(verifyPath, { receipt });
   if (good.res.ok && good.json && good.json.valid === true) {
     record("receipts", "verify_uri validates a genuine receipt", PASS);
@@ -730,14 +730,14 @@ function printSummary() {
 
   console.log("");
   if (coreFailures.length === 0) {
-    console.log(paint(C.green, "CORE tier: PASS") + paint(C.dim, `  (HARP-compliant, v${SUITE_VERSION}, pending manual attestations)`));
+    console.log(paint(C.green, "CORE tier: PASS") + paint(C.dim, `  (HARIS-compliant, v${SUITE_VERSION}, pending manual attestations)`));
   } else {
     console.log(paint(C.red, `CORE tier: FAIL  (${coreFailures.length} failing check${coreFailures.length === 1 ? "" : "s"})`));
   }
 
   if (runReceipts) {
     if (receiptsFailures.length === 0) {
-      console.log(paint(C.green, "RECEIPTS tier: PASS") + paint(C.dim, `  (HARP-compliant (receipts), v${SUITE_VERSION})`));
+      console.log(paint(C.green, "RECEIPTS tier: PASS") + paint(C.dim, `  (HARIS-compliant (receipts), v${SUITE_VERSION})`));
     } else {
       console.log(paint(C.red, `RECEIPTS tier: FAIL  (${receiptsFailures.length} failing check${receiptsFailures.length === 1 ? "" : "s"})`));
     }

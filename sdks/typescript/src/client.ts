@@ -1,5 +1,5 @@
 /**
- * HARP client. Lets an agent discover a HARP service, register through one of
+ * HARIS client. Lets an agent discover a HARIS service, register through one of
  * the three flows, accept a BAA to unlock PHI scopes, exchange for a token,
  * call the protected API, and verify receipts.
  *
@@ -7,7 +7,7 @@
  */
 
 import { jwtVerify, importSPKI } from "jose";
-import { HarpError, harpErrorFromResponse } from "./errors.js";
+import { HarisError, harisErrorFromResponse } from "./errors.js";
 import type {
   AgentAuthMetadata,
   AuthorizationServerMetadata,
@@ -25,7 +25,7 @@ export type FetchLike = (
   init?: RequestInit,
 ) => Promise<Response>;
 
-export interface HarpClientOptions {
+export interface HarisClientOptions {
   /** Base URL of the resource server, e.g. https://api.goneomics.com */
   baseUrl: string;
   fetchImpl?: FetchLike;
@@ -38,12 +38,12 @@ export interface DiscoveryResult {
   agentAuth: AgentAuthMetadata;
 }
 
-export class HarpClient {
+export class HarisClient {
   private readonly baseUrl: string;
   private readonly fetchImpl: FetchLike;
   private discovery?: DiscoveryResult;
 
-  constructor(opts: HarpClientOptions) {
+  constructor(opts: HarisClientOptions) {
     this.baseUrl = opts.baseUrl.replace(/\/+$/, "");
     const f = opts.fetchImpl ?? (globalThis.fetch as FetchLike | undefined);
     if (!f) throw new Error("No fetch implementation available. Pass fetchImpl.");
@@ -110,19 +110,19 @@ export class HarpClient {
         scope: scopes.join(" "),
       }),
     });
-    if (!res.ok) throw await harpErrorFromResponse(res);
+    if (!res.ok) throw await harisErrorFromResponse(res);
     return (await res.json()) as IdentityResponse;
   }
 
   /** Accept the BAA for an organization to unlock PHI scopes. */
   async acceptBaa(req: BaaAcceptanceRequest): Promise<BaaAcceptanceEvent> {
     const { agentAuth } = this.requireDiscovery();
-    const res = await this.fetchImpl(agentAuth.harp.baa.accept_endpoint, {
+    const res = await this.fetchImpl(agentAuth.haris.baa.accept_endpoint, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(req),
     });
-    if (!res.ok) throw await harpErrorFromResponse(res);
+    if (!res.ok) throw await harisErrorFromResponse(res);
     return (await res.json()) as BaaAcceptanceEvent;
   }
 
@@ -143,20 +143,20 @@ export class HarpClient {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
-          grant_type: "urn:harp:params:grant-type:claim",
+          grant_type: "urn:haris:params:grant-type:claim",
           claim_token: claimToken,
         }),
       });
       if (res.ok) return (await res.json()) as IdentityResponse;
 
-      const err = await harpErrorFromResponse(res);
+      const err = await harisErrorFromResponse(res);
       const pending = err.code === "authorization_pending" || err.status === 428;
       if (!pending || Date.now() > deadline) throw err;
       await delay(interval);
     }
   }
 
-  /** Call a protected resource with a bearer token. Throws HarpError on failure. */
+  /** Call a protected resource with a bearer token. Throws HarisError on failure. */
   async request(
     path: string,
     opts: {
@@ -169,7 +169,7 @@ export class HarpClient {
     const headers: Record<string, string> = {
       authorization: `Bearer ${opts.token}`,
     };
-    if (opts.purposeOfUse) headers["x-harp-purpose-of-use"] = opts.purposeOfUse;
+    if (opts.purposeOfUse) headers["x-haris-purpose-of-use"] = opts.purposeOfUse;
     if (opts.body !== undefined) headers["content-type"] = "application/json";
 
     const res = await this.fetchImpl(`${this.baseUrl}${path}`, {
@@ -177,7 +177,7 @@ export class HarpClient {
       headers,
       body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
     });
-    if (!res.ok) throw await harpErrorFromResponse(res);
+    if (!res.ok) throw await harisErrorFromResponse(res);
     return res;
   }
 
@@ -212,14 +212,14 @@ export class HarpClient {
       headers: { "content-type": "application/json" },
       body: JSON.stringify(req),
     });
-    if (!res.ok) throw await harpErrorFromResponse(res);
+    if (!res.ok) throw await harisErrorFromResponse(res);
     return (await res.json()) as IdentityResponse;
   }
 
   private async getJson<T>(url: string): Promise<T> {
     const res = await this.fetchImpl(url);
     if (!res.ok) {
-      throw new HarpError(res.status, `discovery_failed`, {
+      throw new HarisError(res.status, `discovery_failed`, {
         kind: "unknown",
         message: `Discovery request to ${url} failed with ${res.status}.`,
       });

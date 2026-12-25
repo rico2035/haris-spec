@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.harp-standard.org/baa-acceptance-event/0.1",
-  "title": "HARP BAA Acceptance Event",
+  "$id": "https://schemas.haris-standard.org/baa-acceptance-event/0.1",
+  "title": "HARIS BAA Acceptance Event",
   "description": "A signed, append-only record that an agent's controlling organization accepted the Business Associate Agreement. PHI scopes remain unobtainable until this event completes. Combines the POST /agent/baa/accept request fields with the issued acceptance result.",
   "type": "object",
   "properties": {
@@ -11,7 +11,7 @@
     },
     "baa_version_hash": {
       "type": "string",
-      "description": "Content hash of the accepted BAA terms, matching agent_auth.harp.baa.version_hash, for example sha256:..."
+      "description": "Content hash of the accepted BAA terms, matching agent_auth.haris.baa.version_hash, for example sha256:..."
     },
     "accepted_by": {
       "type": "string",

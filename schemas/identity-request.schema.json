@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.harp-standard.org/identity-request/0.1",
-  "title": "HARP Identity Request",
+  "$id": "https://schemas.haris-standard.org/identity-request/0.1",
+  "title": "HARIS Identity Request",
   "description": "Request body posted to the identity_endpoint to register an agent. The type field selects one of the three flows: anonymous, identity_assertion, or service_auth.",
   "type": "object",
   "oneOf": [

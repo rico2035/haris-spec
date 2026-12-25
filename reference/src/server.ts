@@ -1,6 +1,6 @@
 /**
- * HARP reference server. A minimal, runnable, HARP-compliant service built on
- * @harp-standard/sdk. It serves the discovery documents, the three registration
+ * HARIS reference server. A minimal, runnable, HARIS-compliant service built on
+ * @haris-standard/sdk. It serves the discovery documents, the three registration
  * flows, the BAA gate, a sample protected resource, and receipt verification.
  *
  * Dev-only helpers (clearly marked) let you run the entire flow on one machine
@@ -38,23 +38,23 @@ import {
   verifyReceiptSignature,
   type Receipt,
   type ServiceConfig,
-} from "@harp-standard/sdk";
+} from "@haris-standard/sdk";
 import { buildServiceConfig, phiScopes } from "./config.js";
 import { MemoryStore } from "./store.js";
 
 const PORT = Number(process.env.PORT ?? 4000);
-const BASE = process.env.HARP_BASE_URL ?? `http://localhost:${PORT}`;
+const BASE = process.env.HARIS_BASE_URL ?? `http://localhost:${PORT}`;
 const ALG = "ES256";
-const KID = "harp-ref-1";
+const KID = "haris-ref-1";
 
 interface AuthedRequest extends Request {
-  harp?: JWTPayload;
+  haris?: JWTPayload;
 }
 
 async function main(): Promise<void> {
   const cfg: ServiceConfig = buildServiceConfig(BASE);
   const phi = phiScopes(cfg);
-  const offered = new Set(cfg.agentAuth.harp.scopes.map((s) => s.name));
+  const offered = new Set(cfg.agentAuth.haris.scopes.map((s) => s.name));
   const store = new MemoryStore();
 
   // One signing key for tokens, receipts, and dev ID-JAGs. A real service uses
@@ -167,14 +167,14 @@ async function main(): Promise<void> {
 
     // Acceptance binds to the current BAA terms. A stale or mismatched hash is
     // rejected with a self-healing body pointing at the current version.
-    const currentHash = cfg.agentAuth.harp.baa.version_hash;
+    const currentHash = cfg.agentAuth.haris.baa.version_hash;
     if (body.baa_version_hash !== currentHash) {
       return res.status(400).json({
         error: "stale_baa_version",
         error_description:
           "baa_version_hash does not match the current BAA terms. Re-read the manifest and accept the current version.",
         current_version_hash: currentHash,
-        terms_uri: cfg.agentAuth.harp.baa.terms_uri,
+        terms_uri: cfg.agentAuth.haris.baa.terms_uri,
       });
     }
 
@@ -229,7 +229,7 @@ async function main(): Promise<void> {
       }
     }
 
-    if (grant === "urn:harp:params:grant-type:claim") {
+    if (grant === "urn:haris:params:grant-type:claim") {
       const claimToken = String(body.claim_token ?? "");
       const ceremony = store.getCeremony(claimToken);
       if (!ceremony) return fail(res, 400, "invalid_grant", "Unknown claim_token.");
@@ -257,7 +257,7 @@ async function main(): Promise<void> {
     "/eligibility",
     requireScope("rcm.eligibility:read"),
     async (req: AuthedRequest, res: Response) => {
-      const payload = req.harp as JWTPayload;
+      const payload = req.haris as JWTPayload;
       const member = String(req.query.member ?? "demo-member");
 
       // Synthetic response. A real service would query coverage here.
@@ -276,7 +276,7 @@ async function main(): Promise<void> {
         delegationChain: readChain(payload),
         purposeOfUse: "PAYMENT",
         inputsDigest: inputsDigest(JSON.stringify({ member })),
-        policyApplied: "harp:reference/eligibility@v1",
+        policyApplied: "haris:reference/eligibility@v1",
         model: "reference-server",
         evidence: [{ source: "payer:acme-ppo", ref: "coverage-rules-2026" }],
         conclusion: `Coverage active for ${member}.`,
@@ -336,7 +336,7 @@ async function main(): Promise<void> {
   });
 
   app.listen(PORT, () => {
-    console.log(`HARP reference server on ${BASE}`);
+    console.log(`HARIS reference server on ${BASE}`);
     console.log(`Public key (PEM) for receipt verification:\n${publicPem}`);
   });
 
@@ -346,7 +346,7 @@ async function main(): Promise<void> {
       const auth = req.headers.authorization ?? "";
       const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
       if (!token) {
-        res.setHeader("WWW-Authenticate", `Bearer realm="harp"`);
+        res.setHeader("WWW-Authenticate", `Bearer realm="haris"`);
         return fail(res, 401, "unauthorized", "Provide a bearer token. Register via /auth.md.");
       }
       try {
@@ -366,7 +366,7 @@ async function main(): Promise<void> {
         if (phi.has(scope) && payload.baa !== true) {
           return baaRequired(res);
         }
-        req.harp = payload;
+        req.haris = payload;
         next();
       } catch {
         return fail(res, 401, "invalid_token", "Token verification failed.");
@@ -401,7 +401,7 @@ async function main(): Promise<void> {
     res.setHeader("WWW-Authenticate", `Bearer error="baa_required"`);
     return res.status(403).json({
       error: "baa_required",
-      accept_endpoint: cfg.agentAuth.harp.baa.accept_endpoint,
+      accept_endpoint: cfg.agentAuth.haris.baa.accept_endpoint,
       error_description: "PHI scopes require an accepted BAA. Accept it, then request the scope again.",
     });
   }

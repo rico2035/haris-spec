@@ -1,10 +1,10 @@
 <mxfile host="app.diagrams.net" type="device">
-  <diagram id="harp-01-universal-action-layer" name="HARP — Universal Action Layer">
+  <diagram id="haris-01-universal-action-layer" name="HARIS — Universal Action Layer">
     <mxGraphModel dx="1422" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="1120" math="0" shadow="0">
       <root>
         <mxCell id="0"/>
         <mxCell id="1" parent="0"/>
-        <mxCell id="n2" value="HARP — Universal Action Layer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#0F172A;fontSize=20;fontFamily=Helvetica;fontColor=#FFFFFF;strokeWidth=1.5;dashed=0;fontStyle=1;arcSize=8;verticalAlign=middle;align=left;spacingLeft=18;" vertex="1" parent="1"><mxGeometry x="40" y="24" width="1200" height="46" as="geometry"/></mxCell>
+        <mxCell id="n2" value="HARIS — Universal Action Layer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#0F172A;fontSize=20;fontFamily=Helvetica;fontColor=#FFFFFF;strokeWidth=1.5;dashed=0;fontStyle=1;arcSize=8;verticalAlign=middle;align=left;spacingLeft=18;" vertex="1" parent="1"><mxGeometry x="40" y="24" width="1200" height="46" as="geometry"/></mxCell>
         <mxCell id="n3" value="One command bus: every actor runs the same typed Action through one pipeline before any service is touched" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#F1F5F9;fontSize=12;fontFamily=Helvetica;fontColor=#475569;strokeWidth=1.5;dashed=0;fontStyle=0;arcSize=8;verticalAlign=middle;align=left;spacingLeft=18;" vertex="1" parent="1"><mxGeometry x="40" y="74" width="1200" height="24" as="geometry"/></mxCell>
         <mxCell id="n4" value="Human
 (UI)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;fontSize=12;fontFamily=Helvetica;fontColor=#0F172A;strokeWidth=1.5;dashed=0;fontStyle=1;arcSize=8;" vertex="1" parent="1"><mxGeometry x="60" y="130" width="260" height="64" as="geometry"/></mxCell>

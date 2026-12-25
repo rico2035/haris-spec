@@ -1,4 +1,4 @@
-# HARP reference server: manual flow.
+# HARIS reference server: manual flow.
 # Run the server first (pnpm dev), then send these top to bottom.
 # Compatible with the VS Code REST Client extension.
 
@@ -47,7 +47,7 @@ Content-Type: application/json
 ### 9. Call the protected resource with the PHI-scoped token
 GET {{base}}/eligibility?member=demo-member
 Authorization: Bearer PASTE_ACCESS_TOKEN
-x-harp-purpose-of-use: PAYMENT
+x-haris-purpose-of-use: PAYMENT
 
 ### 10. Verify the receipt returned in step 9
 POST {{base}}/agent/receipt/verify

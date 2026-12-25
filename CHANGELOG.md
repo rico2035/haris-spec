@@ -1,6 +1,21 @@
 # Changelog
 
-All notable changes to HARP (Healthcare Agent Registration and Connection Profile) are recorded here. The format follows Keep a Changelog, and HARP versions follow SemVer as described in `GOVERNANCE.md` section 5. Each version is tagged in the repository and matched by a versioned conformance suite.
+All notable changes to HARIS (Healthcare Agent Registration and Interface System) are recorded here. The format follows Keep a Changelog, and HARIS versions follow SemVer as described in `GOVERNANCE.md` section 5. Each version is tagged in the repository and matched by a versioned conformance suite.
+
+## [0.1.4] - 2026-12-25
+
+New name. HARP is now HARIS, the Healthcare Agent Registration and Interface System. CMS runs a sign-in system that is also called HARP, and the two are not related. Entries below this one keep the name that was in use at the time.
+
+### Changed
+- The name in every document, schema, example, diagram and package.
+- Names that code depends on. An implementation written for 0.1.3 has to change them too: the `harp` block in `agent_auth` is now `haris`, `x-harp-purpose-of-use` is now `x-haris-purpose-of-use`, `urn:harp:params:grant-type:claim` is now `urn:haris:params:grant-type:claim`, the schema and event addresses start with `https://schemas.haris-standard.org/`, the packages are `@haris-standard/*`, and the SDK classes start with `Haris`. This breaks compatibility in a patch version, which section 5 of `GOVERNANCE.md` does not normally allow. It is done now because the standard is a draft and we know of no implementation outside this repository.
+- The wire-level profile version stays `0.1`. No flow, rule or check changed.
+
+### Added
+- A warning in the README: the reference server and SDK are examples for local tests with made-up data. Do not deploy them.
+
+### Not changed
+- `LICENSE` and `NOTICE` keep the former name for now.
 
 ## [0.1.3] - 2026-08-13
 

@@ -1,6 +1,6 @@
-# HARP reference server
+# HARIS reference server
 
-A minimal, runnable HARP-compliant service, built on `@harp-standard/sdk`. It
+A minimal, runnable HARIS-compliant service, built on `@haris-standard/sdk`. It
 models a fictional "Acme Health RCM" and demonstrates the full flow: discovery,
 the three registration methods, the BAA gate for PHI scopes, a protected
 eligibility endpoint, and Verifiable Reasoning Receipts.
@@ -11,13 +11,13 @@ machine with no external identity provider. Do not deploy as-is.
 ## Run
 
 ```bash
-# from docs/HARP/sdks/typescript
+# from docs/HARIS/sdks/typescript
 pnpm install && pnpm build
 
-# from docs/HARP/reference
+# from docs/HARIS/reference
 pnpm install
 pnpm dev
-# HARP reference server on http://localhost:4000
+# HARIS reference server on http://localhost:4000
 ```
 
 ## Endpoints
@@ -31,7 +31,7 @@ Discovery:
 Registration and tokens:
 - `POST /agent/identity` (types: anonymous, identity_assertion, service_auth)
 - `POST /agent/baa/accept`
-- `POST /oauth2/token` (grants: jwt-bearer, harp claim)
+- `POST /oauth2/token` (grants: jwt-bearer, haris claim)
 - `POST /agent/identity/claim`
 
 Resource and receipts:

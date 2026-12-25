@@ -1,10 +1,10 @@
-# HARP conformance suite
+# HARIS conformance suite
 
-A runnable test suite that checks whether a service meets the HARP standard. Point it at a service, read the report, and if it passes you may display the HARP-compliant badge.
+A runnable test suite that checks whether a service meets the HARIS standard. Point it at a service, read the report, and if it passes you may display the HARIS-compliant badge.
 
 This is **v0.1**. The suite is intentionally minimal. It covers the normative requirements in [`../CONFORMANCE.md`](../CONFORMANCE.md) and validates payloads against the JSON Schemas in [`../schemas`](../schemas). It will grow through the RFC process: every accepted normative change to the spec lands with a matching test in the same change, so the words and the tests do not drift.
 
-Zero runtime dependencies. Node 18 or newer (it uses built-in `fetch`). The JSON Schema check is a small built-in validator scoped to the keywords the HARP schemas use.
+Zero runtime dependencies. Node 18 or newer (it uses built-in `fetch`). The JSON Schema check is a small built-in validator scoped to the keywords the HARIS schemas use.
 
 ## Run it
 
@@ -34,12 +34,12 @@ Set `NO_COLOR=1` for plain output (useful in CI).
 | **CORE** | Registration. Discovery, the three flows, the BAA gate, least-privilege tokens, self-healing errors, PHI safety. | default |
 | **RECEIPTS** | Optional. Consequential actions emit verifiable receipts that reference digests, not raw PHI, and a working verify endpoint. | add `--receipts` |
 
-A service is **HARP-compliant (core)** when every CORE check is `PASS` or a confirmed `MANUAL` (see below). There is no partial core badge. A service is **HARP-compliant (receipts)** when it also passes every RECEIPTS check.
+A service is **HARIS-compliant (core)** when every CORE check is `PASS` or a confirmed `MANUAL` (see below). There is no partial core badge. A service is **HARIS-compliant (receipts)** when it also passes every RECEIPTS check.
 
 ## What each check means
 
 ### 1. Discovery and manifest
-- `/auth.md` is served and includes the two HARP sections (Compliance/BAA and Receipts).
+- `/auth.md` is served and includes the two HARIS sections (Compliance/BAA and Receipts).
 - A protected endpoint returns `401` with a `WWW-Authenticate` header (RFC 9728 path to metadata).
 - The `agent_auth` block is discoverable (in authorization-server or protected-resource metadata) and validates against `agent-auth.schema.json`.
 - Every offered scope carries a `purpose`, a `phi` flag, and a `min_necessary` value (`scope.schema.json`).
@@ -99,10 +99,10 @@ No one needs to certify you. The suite is public, so a partner, auditor, or cust
 
 ## The badge
 
-Pass the core tier and you may display **HARP-compliant**. Pass the receipts tier too and you may display **HARP-compliant (receipts)**. State the version next to the badge, for example "HARP-compliant, v0.1".
+Pass the core tier and you may display **HARIS-compliant**. Pass the receipts tier too and you may display **HARIS-compliant (receipts)**. State the version next to the badge, for example "HARIS-compliant, v0.1".
 
 ```html
-<a href="https://github.com/.../HARP/conformance">HARP-compliant, v0.1</a>
+<a href="https://github.com/.../HARIS/conformance">HARIS-compliant, v0.1</a>
 ```
 
 Rules: display the badge only while you pass the current suite for the version you state, the badge claims conformance and not endorsement, and if you change behavior so the suite no longer passes, stop displaying it until you re-certify. See [`../CONFORMANCE.md`](../CONFORMANCE.md) for the full badge policy and [`../GOVERNANCE.md`](../GOVERNANCE.md) for the mark.
@@ -110,7 +110,7 @@ Rules: display the badge only while you pass the current suite for the version y
 ## Files
 
 ```
-package.json              @harp-standard/conformance, zero deps
+package.json              @haris-standard/conformance, zero deps
 runner.mjs                the CLI: node runner.mjs <base-url> [--receipts]
 lib/validate.mjs          tiny JSON Schema validator (subset the schemas use)
 lib/schemas.mjs           loads ../schemas and builds the $id registry

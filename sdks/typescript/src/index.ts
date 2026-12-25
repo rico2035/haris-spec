@@ -1,16 +1,16 @@
 /**
- * @harp-standard/sdk
+ * @haris-standard/sdk
  *
- * TypeScript SDK for HARP, the Healthcare Agent Registration and Connection
- * Profile. Import the client to build an agent that uses a HARP service, or the
- * server helpers to make your own service HARP-compliant.
+ * TypeScript SDK for HARIS, the Healthcare Agent Registration and Interface
+ * System. Import the client to build an agent that uses a HARIS service, or the
+ * server helpers to make your own service HARIS-compliant.
  */
 
 export * from "./types.js";
 export * from "./errors.js";
-export { HarpClient } from "./client.js";
+export { HarisClient } from "./client.js";
 export type {
-  HarpClientOptions,
+  HarisClientOptions,
   DiscoveryResult,
   FetchLike,
 } from "./client.js";

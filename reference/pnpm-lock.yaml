@@ -8,7 +8,7 @@ importers:
 
   .:
     dependencies:
-      '@harp-standard/sdk':
+      '@haris-standard/sdk':
         specifier: file:../sdks/typescript
         version: file:../sdks/typescript
       express:
@@ -189,7 +189,7 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@harp-standard/sdk@file:../sdks/typescript':
+  '@haris-standard/sdk@file:../sdks/typescript':
     resolution: {directory: ../sdks/typescript, type: directory}
 
   '@types/body-parser@1.19.6':
@@ -592,7 +592,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.1':
     optional: true
 
-  '@harp-standard/sdk@file:../sdks/typescript':
+  '@haris-standard/sdk@file:../sdks/typescript':
     dependencies:
       jose: 5.10.0
 

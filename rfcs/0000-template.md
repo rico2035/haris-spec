@@ -22,7 +22,7 @@ The concrete spec change. Quote the current text and the proposed text. Be preci
 
 ## Schema impact
 
-Which JSON Schemas change and how. Include the new or modified URI if a schema version is cut (`https://schemas.harp-standard.org/...`).
+Which JSON Schemas change and how. Include the new or modified URI if a schema version is cut (`https://schemas.haris-standard.org/...`).
 
 ## Backward compatibility
 

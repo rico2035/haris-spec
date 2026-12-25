@@ -1,10 +1,10 @@
-# Contributing to HARP
+# Contributing to HARIS
 
-Thanks for helping build HARP (Healthcare Agent Registration and Connection Profile). HARP is an open standard and it gets better when people who actually run healthcare services and build agents tell us where it falls short.
+Thanks for helping build HARIS (Healthcare Agent Registration and Interface System). HARIS is an open standard and it gets better when people who actually run healthcare services and build agents tell us where it falls short.
 
 This document covers how to file issues, propose changes through RFCs, send pull requests, work with the conformance suite, and sign off your commits. Governance (who decides, versioning, the donation path) lives in `GOVERNANCE.md`.
 
-HARP is a v0.1 draft. Expect the design to move while it settles.
+HARIS is a v0.1 draft. Expect the design to move while it settles.
 
 ---
 
@@ -12,11 +12,11 @@ HARP is a v0.1 draft. Expect the design to move while it settles.
 
 You do not have to write spec text to be useful. In rough order of how often each is needed:
 
-1. **Implement HARP and report back.** Stand up the reference server, run an agent against it, or make your own service compliant. Real implementation feedback is the most valuable input a draft standard can get.
+1. **Implement HARIS and report back.** Stand up the reference server, run an agent against it, or make your own service compliant. Real implementation feedback is the most valuable input a draft standard can get.
 2. **File issues.** Found a gap, an ambiguity, a security concern, or a place where the spec and a schema disagree? Open an issue.
 3. **Write RFCs.** Propose a normative change: a new field, a new scope tier, a change to a flow, a fix to the BAA gate or the receipt format.
 4. **Send PRs.** Fix prose, examples, schema annotations, SDK bugs, or conformance tests.
-5. **Join the Working Group.** If your organization adopts HARP, bring your requirements and help co-sign versions (see `GOVERNANCE.md`).
+5. **Join the Working Group.** If your organization adopts HARIS, bring your requirements and help co-sign versions (see `GOVERNANCE.md`).
 
 ---
 
@@ -32,10 +32,10 @@ You do not have to write spec text to be useful. In rough order of how often eac
 
 Open an issue when you have found a problem or a question, not yet a full proposal. A good issue states:
 
-- What you were trying to do (build an agent that uses a HARP service, or make a service compliant).
+- What you were trying to do (build an agent that uses a HARIS service, or make a service compliant).
 - What you expected from the spec.
 - What actually happened, or what is missing or ambiguous.
-- The version (`harp.version`, for example `0.1`) and which file or section.
+- The version (`haris.version`, for example `0.1`) and which file or section.
 
 Security issues are different: do not open a public issue. See "Reporting a vulnerability" below.
 
@@ -81,7 +81,7 @@ A maintainer reviews, you revise, and it lands when consistent with the spec and
 
 ## The conformance suite
 
-The public conformance suite in `/conformance` is the test of truth for what "HARP-compliant" means. See `CONFORMANCE.md` for the test categories and self-certification.
+The public conformance suite in `/conformance` is the test of truth for what "HARIS-compliant" means. See `CONFORMANCE.md` for the test categories and self-certification.
 
 If you contribute:
 
@@ -89,13 +89,13 @@ If you contribute:
 - **Run it before you push.** Point the suite at the reference server (or your own service) and confirm a clean pass.
 - **Do not weaken a test to make your change pass.** If a test is wrong, say so in the PR and explain why; changing a test's intent is a normative change and needs an RFC.
 
-The suite checks the things a HARP service must do: a valid `/auth.md` and `agent_auth` block, the three flows, the BAA gate on PHI scopes, purpose-bound least-privilege tokens, and (for the receipts tier) verifiable receipts.
+The suite checks the things a HARIS service must do: a valid `/auth.md` and `agent_auth` block, the three flows, the BAA gate on PHI scopes, purpose-bound least-privilege tokens, and (for the receipts tier) verifiable receipts.
 
 ---
 
 ## Sign-off (DCO)
 
-HARP uses the Developer Certificate of Origin. Every commit must be signed off, which certifies you wrote the change or have the right to submit it under the project's MIT license. The full DCO text is at https://developercertificate.org.
+HARIS uses the Developer Certificate of Origin. Every commit must be signed off, which certifies you wrote the change or have the right to submit it under the project's MIT license. The full DCO text is at https://developercertificate.org.
 
 Add the sign-off with `-s`:
 
@@ -117,7 +117,7 @@ Commit message format follows the same convention as the spec repo: `feat|fix|do
 
 ## Code of conduct
 
-HARP follows the Contributor Covenant. The full text is in `CODE_OF_CONDUCT.md` at the repository root. It applies to issues, RFCs, PRs, and any HARP discussion space. Be direct, be kind, assume good faith.
+HARIS follows the Contributor Covenant. The full text is in `CODE_OF_CONDUCT.md` at the repository root. It applies to issues, RFCs, PRs, and any HARIS discussion space. Be direct, be kind, assume good faith.
 
 To report a Code of Conduct concern, contact the maintainers at the address listed in `CODE_OF_CONDUCT.md`. Reports are handled in confidence.
 
@@ -135,4 +135,4 @@ By contributing, you agree your contribution is licensed under the project's **M
 
 ---
 
-*Questions about a contribution? Open an issue. HARP is a v0.1 draft and the Neomics sandbox at `api.goneomics.com/auth.md` is planned.*
+*Questions about a contribution? Open an issue. HARIS is a v0.1 draft and the Neomics sandbox at `api.goneomics.com/auth.md` is planned.*

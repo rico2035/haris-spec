@@ -1,10 +1,10 @@
 # auth.md: Acme Health RCM
 
-This is the agent registration manifest for Acme Health RCM. It follows the auth.md profile and the HARP healthcare extension. An agent can read this file, register, prove who it acts for, and start working without a human filling out a form.
+This is the agent registration manifest for Acme Health RCM. It follows the auth.md profile and the HARIS healthcare extension. An agent can read this file, register, prove who it acts for, and start working without a human filling out a form.
 
 - Service: Acme Health RCM
 - Base API: `https://api.acmehealthrcm.com`
-- HARP version: 0.1
+- HARIS version: 0.1
 - Contact: agents@acmehealthrcm.com
 
 ## Discover
@@ -21,7 +21,7 @@ Unauthenticated calls to a protected resource return a `401` with a `WWW-Authent
 GET https://auth.acmehealthrcm.com/.well-known/oauth-authorization-server
 ```
 
-The `agent_auth.harp` block lists the BAA terms, identity-proofing levels per scope tier, purpose-bound scopes, autonomy policy, delegation format, supported payment mandates, receipt support, and the free tier.
+The `agent_auth.haris` block lists the BAA terms, identity-proofing levels per scope tier, purpose-bound scopes, autonomy policy, delegation format, supported payment mandates, receipt support, and the free tier.
 
 ## Pick a method
 
@@ -156,7 +156,7 @@ The acceptance is recorded as a signed, append-only event. Identity proofing fol
 
 For any consequential action, Acme Health RCM emits a signed Verifiable Reasoning Receipt. Anyone holding a receipt can verify the signature and the applied policy version without trusting the issuer. Receipts reference digests, never raw PHI.
 
-- Format: `https://schemas.harp-standard.org/receipt/0.1`
+- Format: `https://schemas.haris-standard.org/receipt/0.1`
 - Verify: `https://api.acmehealthrcm.com/agent/receipt/verify`
 
 ```

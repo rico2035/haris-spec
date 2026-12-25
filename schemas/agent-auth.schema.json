@@ -1,13 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.harp-standard.org/agent-auth/0.1",
-  "title": "HARP agent_auth Metadata Block",
-  "description": "The agent_auth metadata block carried in OAuth authorization-server metadata. Holds the base auth.md registration fields plus the HARP healthcare extension under the harp key.",
+  "$id": "https://schemas.haris-standard.org/agent-auth/0.1",
+  "title": "HARIS agent_auth Metadata Block",
+  "description": "The agent_auth metadata block carried in OAuth authorization-server metadata. Holds the base auth.md registration fields plus the HARIS healthcare extension under the haris key.",
   "type": "object",
   "properties": {
     "agent_auth": {
       "type": "object",
-      "description": "Registration metadata an agent reads to discover endpoints, supported identity types, and the HARP healthcare extension.",
+      "description": "Registration metadata an agent reads to discover endpoints, supported identity types, and the HARIS healthcare extension.",
       "properties": {
         "skill": {
           "type": "string",
@@ -58,13 +58,13 @@
           "description": "Security event types this service can emit or receive.",
           "items": { "type": "string", "format": "uri" }
         },
-        "harp": {
+        "haris": {
           "type": "object",
-          "description": "HARP healthcare extension. Present when the service offers the purpose-bound, PHI-aware path.",
+          "description": "HARIS healthcare extension. Present when the service offers the purpose-bound, PHI-aware path.",
           "properties": {
             "version": {
               "type": "string",
-              "description": "HARP profile version this block conforms to."
+              "description": "HARIS profile version this block conforms to."
             },
             "baa": {
               "type": "object",
@@ -116,7 +116,7 @@
             "scopes": {
               "type": "array",
               "description": "Purpose-bound scopes the service offers.",
-              "items": { "$ref": "https://schemas.harp-standard.org/scope/0.1" },
+              "items": { "$ref": "https://schemas.haris-standard.org/scope/0.1" },
               "minItems": 1
             },
             "autonomy": {
@@ -233,7 +233,7 @@
         "events_endpoint",
         "identity_types_supported",
         "identity_assertion",
-        "harp"
+        "haris"
       ],
       "additionalProperties": false
     }

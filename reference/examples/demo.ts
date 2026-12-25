@@ -1,16 +1,16 @@
 /**
- * End-to-end HARP demo driven by the SDK client. Run the reference server
- * first (pnpm dev), then `pnpm demo` from docs/HARP/reference.
+ * End-to-end HARIS demo driven by the SDK client. Run the reference server
+ * first (pnpm dev), then `pnpm demo` from docs/HARIS/reference.
  *
  * It reproduces the WorkOS-style flow for healthcare: a clean agent discovers
  * the service, registers, hits the BAA gate, accepts the BAA, gets a PHI-scoped
  * token, calls the protected resource, and independently verifies the receipt.
  */
 
-import { HarpClient } from "@harp-standard/sdk";
+import { HarisClient } from "@haris-standard/sdk";
 import { exportSPKI, importJWK } from "jose";
 
-const BASE = process.env.HARP_BASE_URL ?? "http://localhost:4000";
+const BASE = process.env.HARIS_BASE_URL ?? "http://localhost:4000";
 const ORG = "org_acme";
 
 async function postJson(path: string, body: unknown): Promise<any> {
@@ -29,7 +29,7 @@ async function publicKeyPem(): Promise<string> {
 }
 
 async function main(): Promise<void> {
-  const client = new HarpClient({ baseUrl: BASE });
+  const client = new HarisClient({ baseUrl: BASE });
 
   console.log("1. discover");
   const disc = await client.discover();
@@ -74,7 +74,7 @@ async function main(): Promise<void> {
   const ok = await client.verifyReceipt(receipt, pem);
   console.log("   receipt valid:", ok, "| action:", receipt.action);
 
-  console.log("\nHARP end-to-end flow complete.");
+  console.log("\nHARIS end-to-end flow complete.");
 }
 
 main().catch((e) => {

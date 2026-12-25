@@ -1,27 +1,27 @@
-# HARP Conformance
+# HARIS Conformance
 
-This document defines what "HARP-compliant" means, the test categories the public suite checks, how to self-certify, and the badge.
+This document defines what "HARIS-compliant" means, the test categories the public suite checks, how to self-certify, and the badge.
 
 Conformance is self-serve and verifiable. No one needs Neomics to certify them. A service runs the public suite, passes, and may display the badge. The suite is the test of truth: spec text and the suite move together, so passing the suite means you match the standard, not just the prose.
 
-HARP is a v0.1 draft, so the conformance suite is versioned alongside it. Certify against a stated version.
+HARIS is a v0.1 draft, so the conformance suite is versioned alongside it. Certify against a stated version.
 
 ---
 
-## What "HARP-compliant" means
+## What "HARIS-compliant" means
 
-A service is **HARP-compliant** (core) if it does all of the following, per the spec in `README.md`:
+A service is **HARIS-compliant** (core) if it does all of the following, per the spec in `README.md`:
 
 1. Hosts a valid `/auth.md` manifest.
-2. Publishes a valid `agent_auth` block (with the `harp` extension) in its authorization-server metadata, discoverable via protected-resource metadata (RFC 9728).
+2. Publishes a valid `agent_auth` block (with the `haris` extension) in its authorization-server metadata, discoverable via protected-resource metadata (RFC 9728).
 3. Supports the three registration flows: `identity_assertion` (ID-JAG), `service_auth` (verified email), and `anonymous` (deferred ownership).
 4. Enforces the BAA gate: no PHI scope is issued until the controlling org has accepted the current BAA, recorded as a signed, append-only event.
 5. Issues purpose-bound, least-privilege tokens: short-lived, audience-bound, scoped to a purpose of use and minimum-necessary data.
 6. Returns self-healing errors: a missing-scope or missing-prerequisite response is machine-actionable.
 
-A service is **HARP-compliant (receipts tier)** if, on top of the core, it emits verifiable reasoning receipts in the published format and exposes a working `verify_uri`. Receipts are a separate tier so a service can be core-compliant first and add receipts later.
+A service is **HARIS-compliant (receipts tier)** if, on top of the core, it emits verifiable reasoning receipts in the published format and exposes a working `verify_uri`. Receipts are a separate tier so a service can be core-compliant first and add receipts later.
 
-A service that does only part of the above is **not** HARP-compliant and must not display the badge. There is no partial badge for the core tier.
+A service that does only part of the above is **not** HARIS-compliant and must not display the badge. There is no partial badge for the core tier.
 
 ---
 
@@ -31,10 +31,10 @@ The public suite in `/conformance` is organized into categories. Each maps to a 
 
 ### 1. Discovery and manifest
 
-- `/auth.md` is reachable and parses, with the required sections in order, including the two HARP additions (Compliance/BAA and Receipts).
+- `/auth.md` is reachable and parses, with the required sections in order, including the two HARIS additions (Compliance/BAA and Receipts).
 - A `401` on a protected endpoint returns a `WWW-Authenticate` header pointing at protected-resource metadata (RFC 9728).
-- The `agent_auth` block validates against the schema: required base fields plus the `harp` object (`version`, `baa`, `identity_proofing`, `purpose_of_use_supported`, `scopes`, and, if claimed, `receipts` and `free_tier`).
-- Every scope in `harp.scopes` carries a `purpose`, a `phi` flag, and a `min_necessary` value.
+- The `agent_auth` block validates against the schema: required base fields plus the `haris` object (`version`, `baa`, `identity_proofing`, `purpose_of_use_supported`, `scopes`, and, if claimed, `receipts` and `free_tier`).
+- Every scope in `haris.scopes` carries a `purpose`, a `phi` flag, and a `min_necessary` value.
 
 ### 2. The three flows
 
@@ -64,7 +64,7 @@ The public suite in `/conformance` is organized into categories. Each maps to a 
 
 ### 6. Receipts (receipts tier only)
 
-- A consequential action emits a receipt matching the schema at `https://schemas.harp-standard.org/receipt/0.1`.
+- A consequential action emits a receipt matching the schema at `https://schemas.haris-standard.org/receipt/0.1`.
 - The receipt references an inputs **digest**, never raw PHI.
 - The receipt records the action, delegation chain, purpose of use, policy version, model, evidence references, and conclusion.
 - `verify_uri` validates a genuine receipt and rejects a tampered one, without the verifier trusting the issuer.
@@ -91,16 +91,16 @@ Self-certification is the model on purpose: standards spread when conformance is
 
 ## The badge
 
-A service that passes the suite for the core tier may display the **HARP-compliant** badge. A service that also passes the receipts tier may display **HARP-compliant (receipts)**.
+A service that passes the suite for the core tier may display the **HARIS-compliant** badge. A service that also passes the receipts tier may display **HARIS-compliant (receipts)**.
 
 Rules for the badge:
 
-- Display it only while you pass the **current** conformance suite for the version you state. State the version next to the badge (for example "HARP-compliant, v0.1").
+- Display it only while you pass the **current** conformance suite for the version you state. State the version next to the badge (for example "HARIS-compliant, v0.1").
 - The badge claims conformance, not endorsement. It does not imply review or approval by Neomics or any standards body.
 - If you change behavior so the suite no longer passes, stop displaying the badge until you re-certify.
-- The HARP name and the badge mark are governed as described in `GOVERNANCE.md` (section 9). When HARP moves to a neutral standards body, the mark moves with it.
+- The HARIS name and the badge mark are governed as described in `GOVERNANCE.md` (section 9). When HARIS moves to a neutral standards body, the mark moves with it.
 
-The badge spreads the standard peer to peer: a vendor that shows "HARP-compliant" tells every agent builder and every customer that they can connect with a known, testable path.
+The badge spreads the standard peer to peer: a vendor that shows "HARIS-compliant" tells every agent builder and every customer that they can connect with a known, testable path.
 
 ---
 
@@ -112,4 +112,4 @@ The badge spreads the standard peer to peer: a vendor that shows "HARP-compliant
 
 ---
 
-*HARP is a v0.1 draft. The Neomics reference implementation and its planned sandbox at `https://api.goneomics.com/auth.md` are held to this suite.*
+*HARIS is a v0.1 draft. The Neomics reference implementation and its planned sandbox at `https://api.goneomics.com/auth.md` are held to this suite.*

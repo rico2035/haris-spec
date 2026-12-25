@@ -2,18 +2,18 @@
  * Tiny JSON Schema validator. Zero dependencies.
  *
  * This is intentionally a subset of JSON Schema draft 2020-12, scoped to the
- * keywords the HARP schemas in ../schemas actually use:
+ * keywords the HARIS schemas in ../schemas actually use:
  *   type, properties, required, additionalProperties, items, minItems,
  *   uniqueItems, enum, const, pattern, minimum, maximum, oneOf, $ref, $defs.
  *
  * $ref resolution is handled two ways:
  *   - local pointers ("#/$defs/x") resolve inside the same schema document
- *   - cross-schema HARP ids (e.g. "https://schemas.harp-standard.org/scope/0.1")
+ *   - cross-schema HARIS ids (e.g. "https://schemas.haris-standard.org/scope/0.1")
  *     resolve via the registry passed to validate(), so the agent-auth schema
  *     can reference the scope schema without a network fetch.
  *
  * It returns a list of human-readable errors with JSON-pointer-ish paths.
- * It is not a full validator and is not meant to be. If a HARP schema starts
+ * It is not a full validator and is not meant to be. If a HARIS schema starts
  * using a keyword this does not cover, add it here in the same change as the
  * schema, the same way the conformance suite tracks the spec.
  */

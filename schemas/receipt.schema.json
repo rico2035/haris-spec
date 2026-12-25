@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.harp-standard.org/receipt/0.1",
-  "title": "HARP Verifiable Reasoning Receipt",
+  "$id": "https://schemas.haris-standard.org/receipt/0.1",
+  "title": "HARIS Verifiable Reasoning Receipt",
   "description": "A signed record of a consequential agent action. A third party can verify the signature and the applied policy version without trusting the issuer. The receipt references digests, never raw PHI.",
   "type": "object",
   "properties": {

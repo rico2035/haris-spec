@@ -1,22 +1,23 @@
-# HARP: Healthcare Agent Registration and Connection Profile
+# HARIS: Healthcare Agent Registration and Interface System
 
 ### Created and architected by Ric S Kolluri, Founder and CIO of Neomics
 
 - **Author and architect:** Ric S Kolluri, Founder and CIO, Neomics
-- **Version:** 0.1.3 (draft; the wire-level profile version is 0.1)
-- **CI:** [![CI](https://github.com/rico2035/harp-spec/actions/workflows/ci.yml/badge.svg)](https://github.com/rico2035/harp-spec/actions/workflows/ci.yml)
+- **Version:** 0.1.4 (draft; the wire-level profile version is 0.1)
+- **CI:** [![CI](https://github.com/rico2035/haris-spec/actions/workflows/ci.yml/badge.svg)](https://github.com/rico2035/haris-spec/actions/workflows/ci.yml)
 - **Status:** Open standard, published for public review and adoption
-- **License:** MIT with an attribution requirement. Adopters must credit HARP and its author, Ric S Kolluri (Neomics). See [LICENSE](LICENSE).
+- **License:** MIT with an attribution requirement. Adopters must credit HARIS and its author, Ric S Kolluri (Neomics). See [LICENSE](LICENSE).
+- **Former name:** HARP, the Healthcare Agent Registration and Connection Profile. Renamed on December 25, 2026, because CMS runs a sign-in system that is also called HARP. This project is not related to it. The license text still uses the former name, and its terms apply to HARIS.
 
-> **Warning: example only, do not deploy.** The reference server and SDK in version 0.1.3 are sample code for reading and for local tests with made-up data. Do not run them in production and do not connect them to real patient data.
+> **Warning: example only, do not deploy.** The reference server and SDK in version 0.1.4 are sample code for reading and for local tests with made-up data. Do not run them in production and do not connect them to real patient data.
 
-HARP was designed to be vendor-neutral, with a committed path to donate to a neutral standards body (HL7, the Linux Foundation, or the NIST AI Agent Standards Initiative) once adoption thresholds are met.
+HARIS was designed to be vendor-neutral, with a committed path to donate to a neutral standards body (HL7, the Linux Foundation, or the NIST AI Agent Standards Initiative) once adoption thresholds are met.
 
-> HARP does for healthcare agent access what auth.md does for the rest of the web. It is a thin, open profile. An AI agent can find a service, register, prove who it works for, and get going, with no human filling out a form. HARP adds the pieces a service that touches PHI needs and that the base specs leave out.
+> HARIS does for healthcare agent access what auth.md does for the rest of the web. It is a thin, open profile. An AI agent can find a service, register, prove who it works for, and get going, with no human filling out a form. HARIS adds the pieces a service that touches PHI needs and that the base specs leave out.
 
 ---
 
-## What HARP does at a glance
+## What HARIS does at a glance
 
 An AI agent discovers a service, registers without a human, accepts a Business Associate Agreement by machine when it needs PHI, receives a scoped and purpose-bound token, does the work, and leaves a verifiable receipt behind.
 
@@ -31,14 +32,14 @@ flowchart LR
     RC["Verifiable<br/>reasoning receipt"]
     A --> D --> R --> B --> T --> W --> RC
     classDef ag fill:#1e1b4b,stroke:#6366f1,color:#ffffff;
-    classDef harp fill:#6366f1,stroke:#4f46e5,color:#ffffff;
+    classDef haris fill:#6366f1,stroke:#4f46e5,color:#ffffff;
     classDef work fill:#14b8a6,stroke:#0d9488,color:#ffffff;
     class A ag;
-    class D,R,B,T harp;
+    class D,R,B,T haris;
     class W,RC work;
 ```
 
-HARP composes stable, open standards and adds only the parts a PHI-handling service needs.
+HARIS composes stable, open standards and adds only the parts a PHI-handling service needs.
 
 ```mermaid
 flowchart TB
@@ -49,14 +50,14 @@ flowchart TB
       IDJAG["ID-JAG identity"]
       RFCS["IETF RFCs"]
     end
-    subgraph ADD["HARP healthcare layer"]
+    subgraph ADD["HARIS healthcare layer"]
       direction LR
       BAA["Machine-negotiable BAA"]
       SC["Purpose-of-use,<br/>minimum-necessary scopes"]
       IP["NIST 800-63<br/>identity proofing"]
       RCPT["Verifiable receipts"]
     end
-    BASE --> P["HARP profile"]
+    BASE --> P["HARIS profile"]
     ADD --> P
     classDef base fill:#0f172a,stroke:#334155,color:#cbd5e1;
     classDef add fill:#6366f1,stroke:#4f46e5,color:#ffffff;
@@ -68,29 +69,29 @@ flowchart TB
 
 ---
 
-## Why HARP exists
+## Why HARIS exists
 
 Agents are becoming real users of software. They write code, open tickets, query systems, and update records. In healthcare revenue operations they can check eligibility, work denials, draft appeals, post payments, and follow up on balances. The problem: almost no healthcare system has a way to let an agent in. The workaround is a raw API key, which is unscoped, hard to audit per session, and impossible to revoke selectively. That is unacceptable for protected health information (PHI).
 
 The generic web already has an answer to agent registration in **auth.md** (WorkOS, MIT), built on standard OAuth. auth.md solves one thing well: present an identity, receive a scoped credential. It stops there on purpose. It says nothing about a Business Associate Agreement, identity-proofing strength, minimum-necessary scoping, audit obligations, delegation, autonomy limits, or verifiable decisions.
 
-HARP fills that gap. It is a **profile**, not a fork. A generic auth.md agent still registers and works. A healthcare-aware agent gets the safe, purpose-bound path it needs.
+HARIS fills that gap. It is a **profile**, not a fork. A generic auth.md agent still registers and works. A healthcare-aware agent gets the safe, purpose-bound path it needs.
 
 ---
 
 ## Design principles
 
-1. **Compose, do not reinvent.** HARP builds on existing, stable standards. It adds healthcare fields, not a new protocol.
-2. **Open and free to adopt.** Any service can publish HARP. Any agent can read it. No account with Neomics or anyone else is required.
+1. **Compose, do not reinvent.** HARIS builds on existing, stable standards. It adds healthcare fields, not a new protocol.
+2. **Open and free to adopt.** Any service can publish HARIS. Any agent can read it. No account with Neomics or anyone else is required.
 3. **Least privilege by default.** Scopes are bound to a purpose of use and the minimum data needed. PHI is gated behind a stronger bar than de-identified data.
 4. **Every decision leaves proof.** Any action that matters can produce a signed receipt. A third party can check it without trusting whoever issued it.
 5. **One path for agents and people.** An agent registers through a single flow with errors that explain themselves. A person can claim, supervise, and override through the same actions.
 
 ---
 
-## What HARP builds on
+## What HARIS builds on
 
-| Layer | Standard | Role in HARP |
+| Layer | Standard | Role in HARIS |
 |---|---|---|
 | Resource discovery | Protected Resource Metadata, RFC 9728 | Find the auth server and scopes from a `WWW-Authenticate` header or `/.well-known/oauth-protected-resource` |
 | Registration manifest | auth.md (MIT) | The `/auth.md` skill manifest and the `agent_auth` metadata block |
@@ -103,11 +104,11 @@ HARP fills that gap. It is a **profile**, not a fork. A generic auth.md agent st
 
 ## The `/auth.md` file
 
-HARP services publish a Markdown manifest at `https://service.example.com/auth.md`. It is a procedural recipe an agent can follow: **discover, pick a method, register, claim, exchange, use, handle errors, revoke.** HARP adds two sections to the base auth.md outline: **Compliance (BAA)** and **Receipts.**
+HARIS services publish a Markdown manifest at `https://service.example.com/auth.md`. It is a procedural recipe an agent can follow: **discover, pick a method, register, claim, exchange, use, handle errors, revoke.** HARIS adds two sections to the base auth.md outline: **Compliance (BAA)** and **Receipts.**
 
 ## The `agent_auth` metadata block
 
-Carried in the OAuth authorization-server metadata. Base auth.md fields plus the HARP healthcare extension:
+Carried in the OAuth authorization-server metadata. Base auth.md fields plus the HARIS healthcare extension:
 
 ```jsonc
 {
@@ -121,11 +122,11 @@ Carried in the OAuth authorization-server metadata. Base auth.md fields plus the
       "assertion_types_supported": ["urn:ietf:params:oauth:token-type:id-jag"]
     },
     "events_supported": [
-      "https://schemas.harp-standard.org/events/identity/assertion/revoked"
+      "https://schemas.haris-standard.org/events/identity/assertion/revoked"
     ],
 
-    // ---- HARP healthcare extension ----
-    "harp": {
+    // ---- HARIS healthcare extension ----
+    "haris": {
       "version": "0.1",
       "baa": {
         "required_for_phi": true,
@@ -164,7 +165,7 @@ Carried in the OAuth authorization-server metadata. Base auth.md fields plus the
       "payment_mandates_supported": ["ap2", "stripe-acp", "x402"],
       "receipts": {
         "supported": true,
-        "format_uri": "https://schemas.harp-standard.org/receipt/0.1",
+        "format_uri": "https://schemas.haris-standard.org/receipt/0.1",
         "verify_uri": "https://service.example.com/agent/receipt/verify"
       },
       "free_tier": {
@@ -181,18 +182,18 @@ Carried in the OAuth authorization-server metadata. Base auth.md fields plus the
 
 ## Registration flows
 
-HARP supports the three base flows. PHI scopes additionally require a completed BAA acceptance.
+HARIS supports the three base flows. PHI scopes additionally require a completed BAA acceptance.
 
 ```mermaid
 sequenceDiagram
     participant A as Agent
     participant IdP as Agent IdP
-    participant H as HARP service
+    participant H as HARIS service
     participant J as JWKS / issuer keys
     participant M as MCP server / API
 
     A->>IdP: Request audience-bound ID-JAG
-    IdP-->>A: Signed ID-JAG (aud = HARP service)
+    IdP-->>A: Signed ID-JAG (aud = HARIS service)
 
     A->>H: POST /agent/baa/accept (org_id, baa_version_hash, signature)
     H-->>A: 200 baa_acceptance_id, scopes_unlocked
@@ -212,7 +213,7 @@ sequenceDiagram
 2. **service_auth (verified email).** The agent posts `{ "type": "service_auth", "login_hint": "<email>" }`, receives a claim token and user code, the user verifies at a `verification_uri`, and the agent polls the token endpoint until granted.
 3. **anonymous (deferred ownership).** The agent posts `{ "type": "anonymous" }`, receives a pre-claim token limited to the free tier, and a human later claims the account via `claim_endpoint`.
 
-### The BAA handshake (HARP addition)
+### The BAA handshake (HARIS addition)
 
 Before any PHI scope is issued, the agent's controlling organization accepts the BAA programmatically:
 
@@ -230,7 +231,7 @@ Two conditions make the handshake legally meaningful, and both are the deploying
 
 ## Verifiable Reasoning Receipts
 
-For any consequential action, a HARP service can emit a signed receipt:
+For any consequential action, a HARIS service can emit a signed receipt:
 
 ```jsonc
 {
@@ -250,13 +251,13 @@ For any consequential action, a HARP service can emit a signed receipt:
 
 Anyone holding the receipt can verify the signature and the policy/version at `verify_uri` without trusting the issuer. Receipts and audit events must not contain direct identifiers or clinical content: they carry pseudonymous subject references and digests only, with any resolution mapping held separately by the controlling organization. This keeps the append-only chain intact while erasure obligations (such as GDPR Art. 17) are satisfiable by deleting the mapping.
 
-All HARP flows (discovery, registration, agreement acceptance, token exchange, resource calls, receipt verification) require TLS 1.2 or later. A service must not serve any HARP endpoint over plaintext HTTP outside local development.
+All HARIS flows (discovery, registration, agreement acceptance, token exchange, resource calls, receipt verification) require TLS 1.2 or later. A service must not serve any HARIS endpoint over plaintext HTTP outside local development.
 
 ---
 
 ## Conformance
 
-A service is **HARP-compliant** if it meets the conformance criteria described in `CONFORMANCE.md`: hosts a valid `/auth.md` and `agent_auth` block, supports the three flows, enforces the BAA gate for PHI scopes, issues purpose-bound least-privilege tokens, and (for the receipts tier) emits verifiable receipts. Conformance is self-serve and verifiable. A runnable conformance suite ships in `/conformance` (v0.1, intentionally minimal and growing through the RFC process): point it at your service with `node runner.mjs <base-url>`. Passing services may display the HARP-compliant badge.
+A service is **HARIS-compliant** if it meets the conformance criteria described in `CONFORMANCE.md`: hosts a valid `/auth.md` and `agent_auth` block, supports the three flows, enforces the BAA gate for PHI scopes, issues purpose-bound least-privilege tokens, and (for the receipts tier) emits verifiable receipts. Conformance is self-serve and verifiable. A runnable conformance suite ships in `/conformance` (v0.1, intentionally minimal and growing through the RFC process): point it at your service with `node runner.mjs <base-url>`. Passing services may display the HARIS-compliant badge.
 
 ---
 
@@ -268,7 +269,7 @@ EXPLAINER.md   one-page overview for healthcare leaders
 QUICKSTART.md  two-track implementation guide
 COMPLIANCE.md  informative mapping to HIPAA, GDPR, EHDS, eIDAS, and the EU AI Act
 /schemas       JSON Schemas for agent_auth, scopes, receipts, BAA events
-/reference     a minimal runnable HARP-compliant server
+/reference     a minimal runnable HARIS-compliant server
 /sdks          TypeScript client + server SDK (Python planned)
 /examples      end-to-end samples (eligibility, registration, receipts)
 /diagrams      sequence and architecture diagrams
@@ -286,4 +287,4 @@ Point your agent at `https://api.goneomics.com/auth.md`, register (anonymous to 
 
 ## Status and how to contribute
 
-HARP 0.1 is a draft published for review. Open an issue or RFC in this repository. The governance document describes how decisions are made and the path to a neutral standards body. The goal is a standard the whole industry owns, with Neomics as the first and most complete implementation.
+HARIS 0.1 is a draft published for review. Open an issue or RFC in this repository. The governance document describes how decisions are made and the path to a neutral standards body. The goal is a standard the whole industry owns, with Neomics as the first and most complete implementation.

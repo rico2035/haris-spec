@@ -1,5 +1,5 @@
 /**
- * HARP server helpers. A service uses these to publish discovery documents,
+ * HARIS server helpers. A service uses these to publish discovery documents,
  * verify ID-JAG assertions, mint scoped purpose-bound tokens, and issue
  * Verifiable Reasoning Receipts. Storage and routing are left to the host
  * (see /reference for a runnable example).
@@ -22,7 +22,7 @@ import type {
   ReceiptEvidence,
 } from "./types.js";
 
-/** Everything a HARP service needs to describe itself. */
+/** Everything a HARIS service needs to describe itself. */
 export interface ServiceConfig {
   /** Resource server base, e.g. https://api.example.com */
   resourceBaseUrl: string;
@@ -41,7 +41,7 @@ export function buildProtectedResourceMetadata(
     resource: cfg.resourceBaseUrl,
     resource_name: cfg.resourceName,
     authorization_servers: [cfg.authBaseUrl],
-    scopes_supported: cfg.agentAuth.harp.scopes.map((s) => s.name),
+    scopes_supported: cfg.agentAuth.haris.scopes.map((s) => s.name),
     bearer_methods_supported: ["header"],
   };
 }
@@ -54,7 +54,7 @@ export function buildAuthorizationServerMetadata(
     token_endpoint: `${cfg.authBaseUrl}/oauth2/token`,
     grant_types_supported: [
       "urn:ietf:params:oauth:grant-type:jwt-bearer",
-      "urn:harp:params:grant-type:claim",
+      "urn:haris:params:grant-type:claim",
     ],
     agent_auth: cfg.agentAuth,
   };
@@ -63,7 +63,7 @@ export function buildAuthorizationServerMetadata(
 /** Render the /auth.md manifest from config. A procedural recipe for agents. */
 export function renderAuthMd(cfg: ServiceConfig): string {
   const a = cfg.agentAuth;
-  const scopeRows = a.harp.scopes
+  const scopeRows = a.haris.scopes
     .map(
       (s) =>
         `| \`${s.name}\` | ${s.purpose} | ${s.phi ? "yes" : "no"} | ${s.min_necessary} |`,
@@ -73,7 +73,7 @@ export function renderAuthMd(cfg: ServiceConfig): string {
   return `# auth.md: ${cfg.resourceName}
 
 This is the agent registration manifest for ${cfg.resourceName}. It follows the
-auth.md profile and the HARP healthcare extension (version ${a.harp.version}). An
+auth.md profile and the HARIS healthcare extension (version ${a.haris.version}). An
 agent can read this file, register, prove who it acts for, and start working
 without a human filling out a form.
 
@@ -86,7 +86,7 @@ Read the Protected Resource Metadata at
 \`${cfg.resourceBaseUrl}/.well-known/oauth-protected-resource\`, then the
 authorization-server metadata at
 \`${cfg.authBaseUrl}/.well-known/oauth-authorization-server\`. The \`agent_auth\`
-block lists the endpoints and the \`harp\` extension.
+block lists the endpoints and the \`haris\` extension.
 
 ## Pick a method
 
@@ -97,7 +97,7 @@ block lists the endpoints and the \`harp\` extension.
 ## Compliance (BAA)
 
 PHI scopes require a Business Associate Agreement. Accept it at
-\`${a.harp.baa.accept_endpoint}\` (terms: ${a.harp.baa.terms_uri}). PHI scopes stay locked
+\`${a.haris.baa.accept_endpoint}\` (terms: ${a.haris.baa.terms_uri}). PHI scopes stay locked
 until acceptance completes.
 
 ## Register
@@ -125,7 +125,7 @@ ${scopeRows}
 ## Receipts
 
 Consequential actions return Verifiable Reasoning Receipts. Verify a receipt at
-\`${a.harp.receipts.verify_uri}\` without trusting the issuer.
+\`${a.haris.receipts.verify_uri}\` without trusting the issuer.
 
 ## Revocation
 
@@ -253,7 +253,7 @@ export async function issueReceipt(
   };
 
   const signature = await new SignJWT({ receipt: base })
-    .setProtectedHeader({ alg: params.alg ?? "ES256", typ: "harp-receipt+jwt" })
+    .setProtectedHeader({ alg: params.alg ?? "ES256", typ: "haris-receipt+jwt" })
     .setIssuedAt()
     .sign(params.privateKey);
 

@@ -1,6 +1,6 @@
 /**
- * HARP type definitions. These mirror the JSON Schemas in /schemas and the
- * field names in the HARP README (v0.1). Keep them in sync.
+ * HARIS type definitions. These mirror the JSON Schemas in /schemas and the
+ * field names in the HARIS README (v0.1). Keep them in sync.
  */
 
 export type PurposeOfUse = "TREATMENT" | "PAYMENT" | "HEALTHCARE_OPERATIONS";
@@ -9,7 +9,7 @@ export type IdentityType = "anonymous" | "identity_assertion" | "service_auth";
 
 export type CredentialType = "api_key" | "access_token";
 
-/** Protected Resource Metadata (RFC 9728), the fields HARP relies on. */
+/** Protected Resource Metadata (RFC 9728), the fields HARIS relies on. */
 export interface ProtectedResourceMetadata {
   resource: string;
   resource_name: string;
@@ -19,7 +19,7 @@ export interface ProtectedResourceMetadata {
 }
 
 /** A single scope, bound to a purpose of use and a minimum-necessary data class. */
-export interface HarpScope {
+export interface HarisScope {
   name: string;
   purpose: PurposeOfUse;
   phi: boolean;
@@ -33,14 +33,14 @@ export interface ProofingLevel {
   aal: number;
 }
 
-export interface HarpBaaConfig {
+export interface HarisBaaConfig {
   required_for_phi: boolean;
   terms_uri: string;
   accept_endpoint: string;
   version_hash: string;
 }
 
-export interface HarpAutonomy {
+export interface HarisAutonomy {
   /** Actions the service performs without a human. */
   auto: string[];
   /** Actions gated behind human review (law or tenant policy). */
@@ -48,44 +48,44 @@ export interface HarpAutonomy {
   note?: string;
 }
 
-export interface HarpDelegation {
+export interface HarisDelegation {
   chain_required: boolean;
   claims: string[];
   /** Token format used to carry delegation, e.g. "rfc8693". */
   format: string;
 }
 
-export interface HarpReceiptsConfig {
+export interface HarisReceiptsConfig {
   supported: boolean;
   format_uri: string;
   verify_uri: string;
 }
 
-export interface HarpFreeTier {
+export interface HarisFreeTier {
   scopes: string[];
   data: string;
   rate_limit: string;
 }
 
-/** The HARP healthcare extension carried inside the agent_auth block. */
-export interface HarpExtension {
+/** The HARIS healthcare extension carried inside the agent_auth block. */
+export interface HarisExtension {
   version: string;
-  baa: HarpBaaConfig;
+  baa: HarisBaaConfig;
   identity_proofing: {
     deidentified: ProofingLevel;
     phi_read: ProofingLevel;
     phi_write: ProofingLevel;
   };
   purpose_of_use_supported: PurposeOfUse[];
-  scopes: HarpScope[];
-  autonomy: HarpAutonomy;
-  delegation: HarpDelegation;
+  scopes: HarisScope[];
+  autonomy: HarisAutonomy;
+  delegation: HarisDelegation;
   payment_mandates_supported: string[];
-  receipts: HarpReceiptsConfig;
-  free_tier: HarpFreeTier;
+  receipts: HarisReceiptsConfig;
+  free_tier: HarisFreeTier;
 }
 
-/** The agent_auth metadata block (base auth.md fields + the HARP extension). */
+/** The agent_auth metadata block (base auth.md fields + the HARIS extension). */
 export interface AgentAuthMetadata {
   skill: string;
   identity_endpoint: string;
@@ -96,10 +96,10 @@ export interface AgentAuthMetadata {
     assertion_types_supported: string[];
   };
   events_supported: string[];
-  harp: HarpExtension;
+  haris: HarisExtension;
 }
 
-/** OAuth authorization-server metadata, trimmed to what HARP reads/writes. */
+/** OAuth authorization-server metadata, trimmed to what HARIS reads/writes. */
 export interface AuthorizationServerMetadata {
   issuer: string;
   token_endpoint: string;

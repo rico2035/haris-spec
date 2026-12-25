@@ -1,19 +1,19 @@
-# HARP Quickstart
+# HARIS Quickstart
 
 Two tracks:
 
-- **Track A: build an agent that uses a HARP service.** Point your agent at a service, register, get a purpose-bound token, and start working. Includes a "Connect to Neomics" walkthrough.
-- **Track B: make your own service HARP-compliant.** Host `/auth.md`, publish the `agent_auth` block, implement the three flows plus the BAA gate, issue least-privilege tokens, and optionally emit receipts.
+- **Track A: build an agent that uses a HARIS service.** Point your agent at a service, register, get a purpose-bound token, and start working. Includes a "Connect to Neomics" walkthrough.
+- **Track B: make your own service HARIS-compliant.** Host `/auth.md`, publish the `agent_auth` block, implement the three flows plus the BAA gate, issue least-privilege tokens, and optionally emit receipts.
 
-HARP is a v0.1 draft. The hosted Neomics sandbox at `https://api.goneomics.com/auth.md` is planned, so the curl examples below show the shape of each call. Field names, endpoints, and flows match the spec in `README.md`.
+HARIS is a v0.1 draft. The hosted Neomics sandbox at `https://api.goneomics.com/auth.md` is planned, so the curl examples below show the shape of each call. Field names, endpoints, and flows match the spec in `README.md`.
 
 A note on the examples: the bodies are real JSON, but token strings, hashes, and IDs are placeholders. Replace them with values your provider and the service give you.
 
 ---
 
-## Track A: build an agent that uses a HARP service
+## Track A: build an agent that uses a HARIS service
 
-The path is the same for any HARP service: **discover, pick a method, register, (BAA for PHI), exchange, use, read receipts.**
+The path is the same for any HARIS service: **discover, pick a method, register, (BAA for PHI), exchange, use, read receipts.**
 
 ### A1. Discover the service
 
@@ -25,7 +25,7 @@ curl -i https://api.goneomics.com/v1/eligibility/check
 # WWW-Authenticate: Bearer resource_metadata="https://api.goneomics.com/.well-known/oauth-protected-resource"
 ```
 
-Fetch the protected-resource metadata, then the authorization-server metadata, which carries the `agent_auth` block (including the `harp` extension).
+Fetch the protected-resource metadata, then the authorization-server metadata, which carries the `agent_auth` block (including the `haris` extension).
 
 ```bash
 curl https://api.goneomics.com/.well-known/oauth-protected-resource
@@ -38,7 +38,7 @@ You can also just read the human-and-agent-readable manifest directly:
 curl https://api.goneomics.com/auth.md
 ```
 
-The `agent_auth` block tells you the `identity_endpoint`, the `claim_endpoint`, which `identity_types_supported` the service accepts, the scopes and their purpose-of-use, the identity-proofing levels per scope tier, whether a BAA is required for PHI, and whether receipts are supported. Read `harp.scopes` to see what each scope costs you in proof and BAA terms.
+The `agent_auth` block tells you the `identity_endpoint`, the `claim_endpoint`, which `identity_types_supported` the service accepts, the scopes and their purpose-of-use, the identity-proofing levels per scope tier, whether a BAA is required for PHI, and whether receipts are supported. Read `haris.scopes` to see what each scope costs you in proof and BAA terms.
 
 ### A2. Pick a method
 
@@ -90,7 +90,7 @@ Show the user the `verification_uri` and `user_code`, then poll the token endpoi
 
 ### A4. Accept the BAA (required before any PHI scope)
 
-PHI scopes stay unobtainable until your controlling organization accepts the Business Associate Agreement programmatically. Read `harp.baa.terms_uri` and `harp.baa.version_hash` from the manifest, then post acceptance.
+PHI scopes stay unobtainable until your controlling organization accepts the Business Associate Agreement programmatically. Read `haris.baa.terms_uri` and `haris.baa.version_hash` from the manifest, then post acceptance.
 
 ```bash
 curl -X POST https://api.goneomics.com/agent/baa/accept \
@@ -125,7 +125,7 @@ curl -X POST https://api.goneomics.com/v1/eligibility/check \
 
 ### A7. Handle errors (they fix themselves)
 
-HARP errors are machine-actionable. A `403` for a missing scope tells you exactly what to do next, so your agent can self-heal without a human.
+HARIS errors are machine-actionable. A `403` for a missing scope tells you exactly what to do next, so your agent can self-heal without a human.
 
 ```jsonc
 // 403
@@ -167,17 +167,17 @@ The hosted sandbox with synthetic data is planned, so you can run the full path 
 
 ---
 
-## Track B: make your own service HARP-compliant
+## Track B: make your own service HARIS-compliant
 
-You need: a `/auth.md` manifest, an `agent_auth` block (with the `harp` extension), the three registration flows, the BAA gate for PHI scopes, least-privilege purpose-bound tokens, and optionally receipts. The fastest start is the reference server in `/reference`, which gives you all of this to copy and adapt.
+You need: a `/auth.md` manifest, an `agent_auth` block (with the `haris` extension), the three registration flows, the BAA gate for PHI scopes, least-privilege purpose-bound tokens, and optionally receipts. The fastest start is the reference server in `/reference`, which gives you all of this to copy and adapt.
 
 ### B1. Host `/auth.md`
 
-Publish a Markdown manifest at `https://your-service.example.com/auth.md`. It is a procedural recipe an agent follows: discover, pick a method, register, claim, exchange, use, handle errors, revoke. HARP adds two sections to the base auth.md outline: **Compliance (BAA)** and **Receipts**. Keep the manifest generated from your scope vocabulary so it never drifts from what your tokens actually grant.
+Publish a Markdown manifest at `https://your-service.example.com/auth.md`. It is a procedural recipe an agent follows: discover, pick a method, register, claim, exchange, use, handle errors, revoke. HARIS adds two sections to the base auth.md outline: **Compliance (BAA)** and **Receipts**. Keep the manifest generated from your scope vocabulary so it never drifts from what your tokens actually grant.
 
 ### B2. Publish the `agent_auth` block
 
-Serve it in your OAuth authorization-server metadata, discoverable via protected-resource metadata (RFC 9728). Include the base auth.md fields and the `harp` healthcare extension. The shape (from the spec):
+Serve it in your OAuth authorization-server metadata, discoverable via protected-resource metadata (RFC 9728). Include the base auth.md fields and the `haris` healthcare extension. The shape (from the spec):
 
 ```jsonc
 {
@@ -190,7 +190,7 @@ Serve it in your OAuth authorization-server metadata, discoverable via protected
     "identity_assertion": {
       "assertion_types_supported": ["urn:ietf:params:oauth:token-type:id-jag"]
     },
-    "harp": {
+    "haris": {
       "version": "0.1",
       "baa": {
         "required_for_phi": true,
@@ -209,7 +209,7 @@ Serve it in your OAuth authorization-server metadata, discoverable via protected
       ],
       "receipts": {
         "supported": true,
-        "format_uri": "https://schemas.harp-standard.org/receipt/0.1",
+        "format_uri": "https://schemas.haris-standard.org/receipt/0.1",
         "verify_uri": "https://your-service.example.com/agent/receipt/verify"
       },
       "free_tier": {
@@ -257,7 +257,7 @@ When an agent lacks a scope or a prerequisite, answer with a machine-actionable 
 
 ### B7. (Optional) Emit receipts
 
-For consequential actions, emit a signed receipt in the format at `https://schemas.harp-standard.org/receipt/0.1`. Record the action, the delegation chain, the purpose of use, an inputs **digest** (never raw PHI), the policy version, the model, the evidence references, and the conclusion. Expose a `verify_uri` so a third party can check the signature and the policy version without trusting you. Receipts are a separate conformance tier; you can be HARP-compliant for the core flows first and add receipts later.
+For consequential actions, emit a signed receipt in the format at `https://schemas.haris-standard.org/receipt/0.1`. Record the action, the delegation chain, the purpose of use, an inputs **digest** (never raw PHI), the policy version, the model, the evidence references, and the conclusion. Expose a `verify_uri` so a third party can check the signature and the policy version without trusting you. Receipts are a separate conformance tier; you can be HARIS-compliant for the core flows first and add receipts later.
 
 ### B8. Verify with the conformance suite
 
@@ -270,8 +270,8 @@ Point the suite in `/conformance` at your service and confirm it passes: valid `
 - `README.md`: the full spec draft (fields, flows, schemas, receipts).
 - `CONFORMANCE.md`: what compliance means and how to self-certify.
 - `CONTRIBUTING.md`: file issues, write RFCs, send PRs.
-- `GOVERNANCE.md`: how HARP is governed and the path to a neutral standards body.
-- `/reference`: a runnable HARP-compliant server to copy from.
+- `GOVERNANCE.md`: how HARIS is governed and the path to a neutral standards body.
+- `/reference`: a runnable HARIS-compliant server to copy from.
 - `/examples`: end-to-end samples (eligibility, prior auth, balance settle).
 
-*HARP is a v0.1 draft. The Neomics sandbox at `https://api.goneomics.com/auth.md` is planned.*
+*HARIS is a v0.1 draft. The Neomics sandbox at `https://api.goneomics.com/auth.md` is planned.*

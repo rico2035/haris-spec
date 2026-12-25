@@ -1,6 +1,6 @@
 # Code of Conduct
 
-HARP is an open standard built in public. The work depends on people being able to disagree on technical merits without the conversation turning personal. This Code of Conduct applies to issues, RFCs, pull requests, and any HARP-run discussion space.
+HARIS is an open standard built in public. The work depends on people being able to disagree on technical merits without the conversation turning personal. This Code of Conduct applies to issues, RFCs, pull requests, and any HARIS-run discussion space.
 
 ## Our standard
 

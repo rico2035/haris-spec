@@ -1,8 +1,8 @@
-# @harp-standard/sdk
+# @haris-standard/sdk
 
-TypeScript SDK for HARP, the Healthcare Agent Registration and Connection
-Profile. Use the client to build an agent that registers and works against a
-HARP service. Use the server helpers to make your own service HARP-compliant.
+TypeScript SDK for HARIS, the Healthcare Agent Registration and Interface
+System. Use the client to build an agent that registers and works against a
+HARIS service. Use the server helpers to make your own service HARIS-compliant.
 
 This is a v0.1 skeleton. It tracks the spec in `../../README.md` and the schemas
 in `../../schemas/`.
@@ -14,12 +14,12 @@ pnpm install
 pnpm build
 ```
 
-## Client: an agent that uses a HARP service
+## Client: an agent that uses a HARIS service
 
 ```ts
-import { HarpClient } from "@harp-standard/sdk";
+import { HarisClient } from "@haris-standard/sdk";
 
-const client = new HarpClient({ baseUrl: "https://api.goneomics.com" });
+const client = new HarisClient({ baseUrl: "https://api.goneomics.com" });
 await client.discover();
 
 // Try the free tier with no credentials.
@@ -43,10 +43,10 @@ const res = await client.request("/eligibility?member=...", {
 });
 ```
 
-When a call fails, the client throws a `HarpError` whose `remediation` field says
+When a call fails, the client throws a `HarisError` whose `remediation` field says
 what to do (`obtain_scope`, `accept_baa`, `raise_proofing`, `register`).
 
-## Server: make your service HARP-compliant
+## Server: make your service HARIS-compliant
 
 ```ts
 import {
@@ -56,7 +56,7 @@ import {
   verifyIdJag,
   mintAccessToken,
   issueReceipt,
-} from "@harp-standard/sdk";
+} from "@haris-standard/sdk";
 ```
 
 See `../../reference/` for a runnable server that wires these together.
@@ -65,9 +65,9 @@ See `../../reference/` for a runnable server that wires these together.
 
 ```
 src/types.ts    types mirroring the JSON Schemas
-src/client.ts   HarpClient (discover, register, BAA, token, call, verify)
+src/client.ts   HarisClient (discover, register, BAA, token, call, verify)
 src/server.ts   metadata, auth.md render, ID-JAG verify, token mint, receipts
-src/errors.ts   self-healing HarpError
+src/errors.ts   self-healing HarisError
 src/index.ts    barrel
 ```
 
