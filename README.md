@@ -8,6 +8,8 @@
 - **Status:** Open standard, published for public review and adoption
 - **License:** MIT with an attribution requirement. Adopters must credit HARP and its author, Ric S Kolluri (Neomics). See [LICENSE](LICENSE).
 
+> **Warning: example only, do not deploy.** The reference server and SDK in version 0.1.3 are sample code for reading and for local tests with made-up data. Do not run them in production and do not connect them to real patient data.
+
 HARP was designed to be vendor-neutral, with a committed path to donate to a neutral standards body (HL7, the Linux Foundation, or the NIST AI Agent Standards Initiative) once adoption thresholds are met.
 
 > HARP does for healthcare agent access what auth.md does for the rest of the web. It is a thin, open profile. An AI agent can find a service, register, prove who it works for, and get going, with no human filling out a form. HARP adds the pieces a service that touches PHI needs and that the base specs leave out.
